@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Desk Configuration Tutorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<main>
+    <section id="overview" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Overview</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="content-card">
+                <p>The NetSapiens hot desk feature allows for a temporary or communal workstation. For
+                    instance, in
+                    an office environment, multiple devices can be setup in a centralized location. These
+                    devices
+                    would then be solely utilized by visiting supervisors, traveling salespersons, and other
+                    users
+                    who do not have a permanent workstation.</p>
+                <p>The devices do not belong to a single person; they belong to anchor extensions. The user
+                    activates one of the devices (via feature code or the Portal), which will then route
+                    that user's
+                    inbound calls to the device until deactivated. It will act as if the device is the
+                    user's
+                    personal one; that is, until the user is released from the device.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>How Does It Work?</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Understand its Use</h3>
+                        <p>A hot desk is intended for users who don't have a permanent work station (such as
+                            a
+                            traveling salesperson).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Configuration</h3>
+                        <p>Create a hot desk device (owned by an anchor ext). Enable the config for Portal
+                            users & a
+                            feature code if needed.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Set Up a Work Station</h3>
+                        <p>Devices configured with hot-desking should be in a central location, easily
+                            accessible.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>User Activates the Device</h3>
+                        <p>Activating the device will route that user's inbound calls to the device.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>User Releases the Device</h3>
+                        <p>Deactivating the device releases the user. This is also done automatically when a
+                            new
+                            user activates the device.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rules" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>General Rules</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="icon">🔄</div>
+                    <p>Activating a device will release the previous user if they forgot to release
+                        themselves.</p>
+                </div>
+                <div class="rule-card">
+                    <div class="icon">🎧</div>
+                    <p>Call Center Agents must log into the Portal first before logging into the call queue
+                        for the
+                        first time.</p>
+                </div>
+                <div class="rule-card">
+                    <div class="icon">📞</div>
+                    <p>After activation, user's calls are automatically routed to the device and call
+                        statistics
+                        recorded as usual.</p>
+                </div>
+                <div class="rule-card">
+                    <div class="icon">📟</div>
+                    <p>Physical display always shows anchor extension. Line appearances change to current
+                        owner's
+                        details.</p>
+                </div>
+                <div class="rule-card">
+                    <div class="icon">📧</div>
+                    <p>MWI will reflect the current owner of the anchor device's voicemail box status.</p>
+                </div>
+                <div class="rule-card">
+                    <div class="icon">🆔</div>
+                    <p>Caller ID reflects the current owner. Dial translations must be configured with
+                        correct
+                        tokens.</p>
+                </div>
+            </div>
+            <div class="alert-box">
+                <strong>Important:</strong> Make sure your system is using unique star codes that do not
+                exist for
+                other features.
+            </div>
+        </div>
+    </section>
+
+    <section id="params" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>System Parameters</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="table-responsive">
+                <table class="params-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>HotDeskSetFeaYes</code></td>
+                            <td><strong>yes</strong></td>
+                            <td>Defaults to "yes". Will "forward always" from the device user to the hot
+                                desk
+                                device. <strong>Note:</strong> When releasing via star code, the "forward
+                                always"
+                                rule is NOT removed automatically; it must be removed manually in the
+                                Portal.</td>
+                        </tr>
+                        <tr>
+                            <td><code>HotDeskSetFeaYes</code></td>
+                            <td><strong>no</strong></td>
+                            <td>Will NOT result in a "Forward Always" rule. Instead, it includes the hot
+                                desk device
+                                in the simultaneous ring of the floating user.</td>
+                        </tr>
+                        <tr>
+                            <td><code>HotDeskUnownYes</code></td>
+                            <td><strong>yes</strong> (Not Recommended)</td>
+                            <td>Retains behavior of removing all devices from the hot desking user when
+                                released.
+                                <strong>Warning:</strong> ALL devices are released from the floating user
+                                and the
+                                "domain" user assumes ownership.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>HotDeskUnownYes</code></td>
+                            <td><strong>no</strong> (Recommended)</td>
+                            <td>Only releases the hot desk device from the floating user's owned devices.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>NotifyOwnerChanged</code></td>
+                            <td><strong>yes</strong></td>
+                            <td>Required for MWI (Message Waiting Indicator). Allows MWI on anchor device to
+                                sync
+                                with floating user's voicemail box state.</td>
+                        </tr>
+                        <tr>
+                            <td><code>RSyncOwnerChanged</code></td>
+                            <td><strong>no</strong> (Default)</td>
+                            <td>Set to "yes" for NMS to send a Force Sync to the device via SIP NOTIFY upon
+                                a change
+                                of Owner.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Admin Setup: Create Anchor User & Device</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="step-card">
+                <h3>Step 1: Create the Anchor User</h3>
+                <p>Each hot-desking device must have its own dedicated "anchor user". This is not a real
+                    user, but a
+                    placeholder that owns the device.</p>
+                <ol class="admin-list">
+                    <li>Navigate to <strong>Portal > Select Domain > Users</strong>.</li>
+                    <li>Click "Add User" or use Import.</li>
+                    <li><strong>Name:</strong> Use an identifiable name (e.g., First Name: "Hot Desk", Last
+                        Name:
+                        "Anchor User 1").</li>
+                    <li><strong>Extension:</strong> Use a unique schema (e.g., 1100, 1101). <em>Note: This
+                            cannot be
+                            changed later.</em></li>
+                    <li><strong>Scope:</strong> Recommended "Call Center Agent" for extra functionality.
+                    </li>
+                    <li><strong>Enable Voicemail:</strong> Checked.</li>
+                    <li><strong>Add Phone Extension:</strong> Checked (Important! This creates the user
+                        device).
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-card">
+                <h3>Step 2: Add the Hot Desk Device (Hardware)</h3>
+                <p>Now add the MAC address for the physical phone.</p>
+                <ol class="admin-list">
+                    <li>Navigate to <strong>Portal > Inventory > Phone Hardware</strong>.</li>
+                    <li>Add the device, ensuring you use the correct MAC address.</li>
+                    <li><strong>Line 1:</strong> Assign to the anchor user's extension you just created.
+                    </li>
+                    <li><strong>Model:</strong> Select the correct phone model (e.g., Yealink SIP-T58A).
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section id="snapbuilder" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>SNAPbuilder Configuration</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="content-card">
+                <p>Dynamic and static tokens can be applied on a per-brand or per-device basis. This is highly
+                    recommended as it ensures the hot desk device displays the logged-in user's name and extension.
+                </p>
+
+                <h3>1. Manage Configuration Templates</h3>
+                <p>Navigate to <strong>Inventory > Phone Hardware > SNAPbuilder dropdown > "Manage Configuration
+                        Templates"</strong>.</p>
+
+                <h3>2. Apply Tokens</h3>
+                <p>Select the appropriate template (e.g., Yealink SIP-T54S). Use tokens in the "Custom Label" field:
+                </p>
+                <div class="code-block">
+                    [[first_name]] [[last_name]] [[extension]]
+                </div>
+                <p>This will dynamically display the current owner's details.</p>
+
+                <h3>3. Apply Template to Devices</h3>
+                <p>Navigate to <strong>Inventory > Phone Hardware</strong>. Select the devices, click
+                    <strong>SNAPbuilder > Apply a template to selected devices</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="starcodes" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Star Code Dial Rules</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="step-card">
+                <h3>Create Star Codes</h3>
+                <p>Navigate to <strong>Core Module Admin UI > Dial Planning > Dial Translation > Star
+                        Codes</strong>. Click <strong>Add</strong>.</p>
+
+                <div class="table-responsive">
+                    <table class="params-table">
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Explanation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Destination</strong></td>
+                                <td>The star code (e.g., <code>*44</code> for activate, <code>*45</code> for
+                                    release).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Enable</strong></td>
+                                <td>yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Application</strong></td>
+                                <td>
+                                    Use <strong>"Device Info"</strong> to Activate.<br>
+                                    Use <strong>"Release Devices"</strong> to Release.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parameter</strong></td>
+                                <td>
+                                    <strong>Activate:</strong> <code>HotDeskSetFeaYes</code> (Forward Always) or
+                                    <code>HotDeskSetFeaNo</code> (Sim Ring).<br>
+                                    <strong>Release:</strong> <code>HotDeskUnownNo</code> (Release only hot desk) or
+                                    <code>HotDeskUnownYes</code> (Release ALL).
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <strong>Note:</strong> If you intend to only have users activate and release devices from the
+                Portal, this section can be skipped.
+            </div>
+        </div>
+    </section>
+
+    <section id="translations" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dial Translations</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="content-card">
+                <p>Navigate to <strong>Admin UI > Dial Planning > Dial Translations</strong>. You need to add rules for
+                    on-net dialing from the hot desk device.</p>
+
+                <h3>Rule 1: On-net 4-digit Dialing</h3>
+                <p>Allows dialing other extensions from the hot desk.</p>
+                <div class="table-responsive">
+                    <table class="params-table">
+                        <tbody>
+                            <tr>
+                                <td><strong>Destination</strong></td>
+                                <td><code>sip:[1-9][0-9][0-9][0-9]@*</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Destination Host Translation</strong></td>
+                                <td><code>&lt;OwnDomain&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Source Name Translation</strong></td>
+                                <td><code>&lt;CallerName&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Source User Translation</strong></td>
+                                <td><code>&lt;CallerUser&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Rule 2: Forwarding Calls</h3>
+                <p>For forwarding calls to an on-net 4-digit extension from the hot desk device.</p>
+                <p><em>Configuration is similar to Rule 1 but ensures correct routing for forwarded calls.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portal-config" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Portal Configuration</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="step-card">
+                <h3>1. Create User Accounts</h3>
+                <p>Each user who will use the hot desk feature needs their own user account.</p>
+                <ol class="admin-list">
+                    <li>Navigate to <strong>Portal > Users > Add User</strong>.</li>
+                    <li>Enter Name (e.g., Employee Name).</li>
+                    <li><strong>Important:</strong> Uncheck "Add Phone Extension". This user does not have their own
+                        device; they will use the hot desk devices.</li>
+                </ol>
+            </div>
+
+            <div class="step-card">
+                <h3>2. Enable Portal Config</h3>
+                <p>To see the "Activate Phone" button in the portal, you must enable a specific configuration.</p>
+                <ol class="admin-list">
+                    <li>Navigate to <strong>Portal > Inventory > Phone Hardware</strong> (or per user scope).</li>
+                    <li>Find config: <code>PORTAL_PHONES_ALLOW_HOTDESK</code>.</li>
+                    <li>Set Value to <strong>YES</strong>.</li>
+                    <li>This allows the hot desking feature to appear on the phones page.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section id="methods" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Configuration Methods</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="methods-container">
+                <!-- Method 1 -->
+                <div class="method-block">
+                    <h3>Method 1: Using the Portal</h3>
+                    <p>This method skips star codes. The process looks like this:</p>
+                    <ol class="step-list">
+                        <li>The user clicks the <strong>"Activate Phone"</strong> button.</li>
+                        <li>Type in the extension of the hot desk device and click <strong>"Call"</strong>.</li>
+                        <li>Pick up the ringing hot desk device, enter username and voicemail password when
+                            prompted.</li>
+                        <li>To release, click the red <strong>X</strong> button across from the device in the
+                            Portal.</li>
+                    </ol>
+                </div>
+
+                <!-- Method 2 -->
+                <div class="method-block">
+                    <h3>Method 2: Using Star Codes</h3>
+                    <p>Requires dial translations. The user dials keys on the device.</p>
+                    <ul class="step-list">
+                        <li>User picks up hot desk device and dials star code (e.g., <code>*44</code>).</li>
+                        <li>Prompt: "Please enter your account number" (Dial extension).</li>
+                        <li>Prompt: "Please enter your password followed by pound key" (Voicemail PIN).</li>
+                        <li>Prompt: "Press 2 to confirm user [Extension] is the device owner".</li>
+                        <li><strong>To Release:</strong> Dial release code (e.g., <code>*45</code>).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visual-guide" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Visual Guide: Portal Activation</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="animation-container">
+                <div class="monitor">
+                    <div class="screen">
+                        <div class="app-window">
+                            <div class="app-header">Manager Portal</div>
+                            <div class="app-body">
+                                <div class="phones-grid">
+                                    <div class="phone-card">
+                                        <div class="phone-icon">📞</div>
+                                        <div class="phone-status">Ready</div>
+                                        <button class="btn-activate">Activate Phone</button>
+                                    </div>
+                                </div>
+                                <div class="modal">
+                                    <div class="modal-content">
+                                        <h3>Activate Phone</h3>
+                                        <input type="text" value="1001" class="input-ext" disabled>
+                                        <button class="btn-call">Call</button>
+                                    </div>
+                                </div>
+                                <div class="active-state">
+                                    <div class="active-card">
+                                        <div class="active-icon">📱</div>
+                                        <div class="active-info">
+                                            <strong>Hot Desking User 100</strong><br>
+                                            Ext: 1001
+                                        </div>
+                                        <button class="btn-release">Release</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cursor"></div>
+                    </div>
+                </div>
+                <div class="animation-steps">
+                    <div class="step active" data-step="1">1. Click Activate</div>
+                    <div class="step" data-step="2">2. Enter Extension</div>
+                    <div class="step" data-step="3">3. Confirm Call</div>
+                    <div class="step" data-step="4">4. Device Active</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="troubleshooting" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Troubleshooting</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="content-card">
+                <p>If you need to verify the current owner of a device, you can check the Admin UI.</p>
+                <p>Navigate to <strong>Admin UI Core Module > Connections > User Devices</strong>.</p>
+
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h4>Before Activation</h4>
+                        <div class="code-block">
+                            System Name: sip:1001p@crudd<br>
+                            Owner: <strong>1001@crudd</strong> (Anchor)
+                        </div>
+                        <p>The device is owned by the anchor extension.</p>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>After Activation</h4>
+                        <div class="code-block">
+                            System Name: sip:1001p@crudd<br>
+                            Owner: <strong>876@crudd</strong> (Agent)
+                        </div>
+                        <p>The device is now owned by the agent (876).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reading" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recommended Reading</h2>
+                <div class="divider"></div>
+            </div>
+            <ul class="reading-list">
+                <li><a href="#">Unified Communication Features - Dial Translations</a></li>
+                <li><a href="#">Device Manual</a></li>
+                <li><a href="#">Hot_Desking_User_Import.csv</a></li>
+            </ul>
+            <div class="tags-container">
+                <span class="tag">HOT DESKING</span>
+                <span class="tag">HOTDESK</span>
+                <span class="tag">PORTAL_PHONES_ALLOW_HOTDESK</span>
+                <span class="tag">HOTDESKUNOWNYES</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>FAQs</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>What is a hot desk's caller ID?</summary>
+                    <p>It reflects the current owner of the anchor device extension based on the current owner's
+                        user profile configuration.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What number will display on the hot desk device?</summary>
+                    <p>The phone's physical display will always display the anchor device's extension, but line
+                        appearances will change to the current owner.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do incoming calls still display caller ID on the hot desk?</summary>
+                    <p>Yes, the device will now accept inbound calls to that user, and outbound calls will show the
+                        user's caller ID.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How is CDR handled for a hot desk?</summary>
+                    <p>Call statistics will be recorded as usual for the user who has activated the device.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How are call queues handled for a hot desk?</summary>
+                    <p>Agents must log into the Portal first. Then their queue status will change and hot-desking
+                        will work as expected.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I hot-desk into multiple devices at one time?</summary>
+                    <p>Typically, activating a new device releases the previous one automatically.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Will my soft keys follow me to the hot desk device?</summary>
+                    <p>Line appearances update, but specific soft key configurations depend on the device template
+                        and system settings.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; Created for educational purposes.By Sanju</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+
+</html>
